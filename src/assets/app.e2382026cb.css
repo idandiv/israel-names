@@ -665,10 +665,12 @@ body.matchmode{overscroll-behavior:none}
 .nmname{font-family:var(--f-display);font-size:clamp(84px,24vw,128px);font-weight:700;line-height:.85;color:var(--ink)}
 .nmrom{font-size:18px;color:var(--muted);font-weight:600}
 .nmmean{margin:0;font-size:16px;color:var(--ink-2);max-width:34ch;line-height:1.5}
-.nmfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:6px}
+.nmfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:6px}
 .nmfacts span{background:var(--surface-2);border-radius:14px;padding:9px 4px;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
 .nmfacts b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
-.nmspark{width:100%;opacity:.8}.nmspark svg{width:100%;height:40px}
+.nmspark{width:100%}.nmspark svg{width:100%;height:40px;opacity:.8;display:block}
+.nmsparkcap{font-size:11px;color:var(--muted);margin-bottom:2px}
+.nmsparkyrs{display:flex;justify-content:space-between;direction:ltr;font-size:10.5px;color:var(--muted);opacity:.8;font-variant-numeric:tabular-nums;margin-top:1px}
 .stampl{position:absolute;top:22px;font-family:var(--f-display);font-size:42px;font-weight:700;padding:2px 14px;border:3px solid;border-radius:12px;opacity:0;pointer-events:none;letter-spacing:.02em}
 .stampl.like{left:20px;color:var(--good);transform:rotate(-12deg)}
 .stampl.pass{right:20px;color:var(--bad);transform:rotate(12deg)}
