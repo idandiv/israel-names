@@ -1971,8 +1971,8 @@ function nmCardHTML(i,cls){const st=stats(-1),c=comb(st,i);const pd=peakDec(st,i
   return `<div class="nmcard ${cls}" data-i="${i}"><div class="stampl like">${t('אהבתי','LIKE')}</div><div class="stampl pass">${t('לא','NOPE')}</div><div class="stampl sup">${t('מועדף','SUPER')}</div>
     <div class="nmname">${esc(NAMES[i])}</div>${LANG==='en'?`<div class="nmrom">${esc(rom(i))}</div>`:''}
     ${m&&LANG!=='en'?`<p class="nmmean">${esc(m)}</p>`:''}
-    <div class="nmfacts"><span><b>${decLabel(pd)}</b>${t('עשור השיא','peak decade')}</span><span><b>${LEN[i]}</b>${t('אותיות','letters')}</span><span><b>${fmt(c[NY-1])}</b>${t(`תינוקות ב-${Y1}`,`babies in ${Y1}`)}</span></div>
-    <div class="nmspark">${spark(share(st,i),260,40)}</div></div>`}
+    <div class="nmfacts"><span><b>${decLabel(pd)}</b>${t('עשור השיא','peak decade')}</span><span><b>${fmt(c[NY-1])}</b>${t(`תינוקות ב-${Y1}`,`babies in ${Y1}`)}</span></div>
+    <div class="nmspark"><div class="nmsparkcap">${t('פופולריות השם לאורך השנים','Popularity over the years')}</div>${spark(share(st,i),260,40)}<div class="nmsparkyrs"><span>${Y0}</span><span>${Y1}</span></div></div></div>`}
 function nmStage(){const r=R(),el=$('#nmstage');if(!el)return;const rem=remaining(r);
   if(!rem.length){el.innerHTML=`<div class="nmend"><h3>${t('עברתם על כל השמות','You’ve seen every name')}</h3><p>${t(`אהבתם ${r.likes.length} שמות. שלחו את הבחירות לבן/בת הזוג כדי לגלות התאמות.`,`You liked ${r.likes.length}. Send your picks to find matches.`)}</p><button class="next" id="nmend-share">${t('שליחת הבחירות שלי','Send my picks')}</button></div>`;$('#nmend-share').onclick=nmInvite;return}
   NMX.pin={code:r.code,ids:rem.slice(0,2)};
@@ -2113,8 +2113,11 @@ function nmInvite(){const r=R();if(r.cloud)return nmInviteCloud(r);const live=!!
     if(p.code!==r.code){toast(t('הקישור שייך לחדר אחר','That link belongs to another room'));return}
     const fresh=importPartner(r,p,true);close();nmTop();if(fresh.length){r.seen.push(...fresh.filter(i=>!r.seen.includes(i)));nmSave();matchModal(fresh)}else toast(t(`נקלטו ${p.plikes.length} בחירות. עוד אין התאמות חדשות.`,`Imported ${p.plikes.length} picks. No new matches yet.`))};}
 /* share sheet for an invite / picks link: WhatsApp first (opens the app with the message ready), then copy, then the phone's own share menu */
-const waURL=text=>'https://wa.me/?text='+encodeURIComponent(text);
-function shareRow(text,onSend){return `<a class="next nmsend nmwa" id="nmwa" href="${waURL(text)}" target="_blank" rel="noopener">${icon('chat')}<span>${t('שליחה בוואטסאפ','Send on WhatsApp')}</span></a>
+/* on a phone whatsapp:// opens the app straight away; wa.me redirects to api.whatsapp.com, and iOS won't hand a redirect (or a new tab) to the app, so it stalls on WhatsApp's landing page */
+const waMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const waWeb=text=>'https://wa.me/?text='+encodeURIComponent(text);
+const waURL=text=>waMobile?'whatsapp://send?text='+encodeURIComponent(text):waWeb(text);
+function shareRow(text,onSend){return `<a class="next nmsend nmwa" id="nmwa" href="${waURL(text)}"${waMobile?'':' target="_blank" rel="noopener"'}>${icon('chat')}<span>${t('שליחה בוואטסאפ','Send on WhatsApp')}</span></a>
     <div class="nmshare2"><button class="copybtn" id="nmcopy">${icon('link')} ${t('העתקת קישור','Copy link')}</button>${navigator.share?`<button class="copybtn" id="nmos">${t('שיתוף אחר','Other apps')}</button>`:''}</div>`}
 function wireShare(text,onSend,close){const done=()=>{if(onSend)onSend();setTimeout(close,150)};
   const wa=$('#nmwa');if(wa)wa.onclick=()=>done();
